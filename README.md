@@ -85,7 +85,7 @@ options:
                         service with label 'dur.cooldown_days'
   --cooldown-fallthrough
                         if the newest tag is in cooldown, walk back through
-                        older tags (up to 3) and recommend the newest one that
+                        older tags (up to 10) and recommend the newest one that
                         is past cooldown. Any in-cooldown tags encountered
                         along the way are still reported in the 'cooldowns'
                         output field. Off by default (strict: in-cooldown
@@ -142,7 +142,7 @@ Suppression is strict by default: if a newer tag exists but is still cooling,
 the tool does not recommend any upgrade, even to an older tag that is past
 cooldown. Pass `--cooldown-fallthrough` (or set
 `dur.cooldown_fallthrough=true` on the service) to walk back through older
-tags (up to 3 attempts) and recommend the newest one that is past cooldown.
+tags (up to 10 attempts) and recommend the newest one that is past cooldown.
 
 Regardless of mode, output includes a `cooldowns` field (column in `--table`,
 key in `--json`) listing every in-cooldown tag encountered during the walk,
@@ -157,7 +157,7 @@ along with how much of its cooldown remains:
   `(?)`. Empty renders as `None`.
 
 Without `--cooldown-fallthrough`, the walk stops at the first candidate, so
-at most one entry will appear. With fallthrough enabled, up to 3 entries may
+at most one entry will appear. With fallthrough enabled, up to 10 entries may
 appear (one per candidate inspected before a past-cooldown tag is found).
 
 Note that `Created` reflects when the image manifest was built, not

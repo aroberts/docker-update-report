@@ -349,7 +349,7 @@ if __name__ == "__main__":
                             Override per-service with label 'dur.cooldown_days'""")
     parser.add_argument("--cooldown-fallthrough", action="store_true",
                             help="""if the newest tag is in cooldown, walk back
-                            through older tags (up to 3) and recommend the
+                            through older tags (up to 10) and recommend the
                             newest one that is past cooldown. Any in-cooldown
                             tags encountered along the way are still reported
                             in the 'cooldowns' output field. Off by default
@@ -610,7 +610,7 @@ if __name__ == "__main__":
             # make sure we're not getting notice of updates to e.g. 7.0.1 when
             # already on the latest 7.0 tag
             if biggest_tag_name and biggest_tag_name != current_tag:
-                FALLTHROUGH_LIMIT = 3
+                FALLTHROUGH_LIMIT = 10
                 candidates_to_try = sorted_tags[:FALLTHROUGH_LIMIT] if cooldown_fallthrough else sorted_tags[:1]
 
                 final_tag = None
